@@ -44,12 +44,35 @@ Other figures:
 
 Lighthouse scores vary by a few points from run to run.
 
-### Traffic (Independent Analytics)
-Independent Analytics has no data API, so the owner records this from the dashboard:
-- The 90-day overview: visitors, views, sessions, top pages, referrers and countries.
-- Use "Export" (CSV), or take a screenshot, before installing Phase 2.
+### Traffic (Independent Analytics overview, exported 29 Dec 2026)
 
-Current lead tracking: form submissions are not tracked as conversions.
+**Last 90 days:**
+- Tracking starts around 8 November; there is no data before then.
+- Weekly views peaked at about 205 (about 55 visitors) in mid-November.
+- They have since settled at about 70 to 130 views and 45 to 75 visitors a week.
+
+**Last 7 days:**
+
+| Metric | Value | Change vs. previous 7 days |
+|---|---|---|
+| Visitors | 22 | -63% |
+| Views | 32 | -63% |
+| Sessions | 27 | -60% |
+| Bounce rate | 89% | |
+| Views per session | 1.19 | |
+| Average session | 9:45 | |
+| Clicks | 0 | |
+
+- **Traffic sources:** 100% direct. There are no search, social or referral visitors.
+- **Top pages:** Home (14 visitors), Alex Dueso business card (4), then single visits to a few category and industry pages.
+
+**Last 30 days:**
+- Devices: 92% desktop, 8% mobile.
+- Sessions: 79% new, 21% returning.
+
+**Conversions:** none recorded. Form submissions were not tracked before Phase 2.
+
+**Caveat:** the small totals include the owner's own visits and the site checks during the redesign, so real visitor numbers are likely lower. To keep future figures clean, exclude administrators in Independent Analytics → Settings → "Block by user role".
 
 ## 2. Backups
 
