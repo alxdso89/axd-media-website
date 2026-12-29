@@ -67,5 +67,33 @@ echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.Output
 			),
 		),
 		'related'          => 'dashboards-reporting',
+		'who'              => array(
+			'eyebrow' => 'Who It’s For',
+			'title' => 'Reporting Built for <span class="axd-grad">Decision-Makers</span>',
+			'paras' => array(
+				'Power BI consulting from AXD Media helps leadership teams, program managers and finance staff see what is happening across their organization without assembling spreadsheets by hand.',
+				'We work with health centers, nonprofits, legal service organizations and growing businesses, connecting the systems they already use, such as electronic health records, case management platforms like LegalServer, finance systems and Microsoft 365, into dashboards people trust.',
+				'Based in South Florida, we support organizations in Miami, Broward County, Fort Lauderdale and Weston, and work with clients nationwide.',
+			),
+			'checks' => array( 'Executive and board dashboards', 'Program and grant reporting', 'Operational and quality measures', 'Financial performance tracking' ),
+		),
+		'faq'              => array(
+			array(
+				'Do we need to replace our current systems to get better reporting?',
+				'No. Most projects connect to the systems you already use and bring the data together in Power BI.',
+			),
+			array(
+				'What do we need to get started with Power BI?',
+				'Usually a Microsoft 365 account, access to your data sources and a short list of the questions leadership needs answered. We help with licensing and setup.',
+			),
+			array( 'Can dashboards update automatically?', 'Yes. Where your data sources allow it, reports refresh on a schedule so people always see current information.' ),
+			array( 'Who can see the data?', 'Access is set by role, so each person sees only the reports and records appropriate to them.' ),
+		),
+		'links'            => array(
+			array( 'Healthcare', '/healthcare/' ),
+			array( 'Nonprofits', '/nonprofits/' ),
+			array( 'Legal', '/legal/' ),
+			array( 'Business & Professional Services', '/business-professional-services/' ),
+		),
 	)
 );

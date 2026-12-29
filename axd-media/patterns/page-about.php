@@ -45,6 +45,7 @@ $axd_left .= axd_b_group( $axd_values, 'axd-values' );
 $axd_right  = axd_b_p( 'Our approach is built on a simple idea: technology should make work easier, not harder. With more than 25 years of technology industry experience behind us, we bring together technical expertise, industry knowledge, and a practical understanding of how organizations actually operate.', 'axd-body' );
 $axd_right .= axd_b_p( 'We don’t start with a product. We start by understanding your challenges and workflows, then design practical solutions, from dashboards and custom applications to websites and day-to-day IT support, that deliver meaningful results.', 'axd-body' );
 $axd_right .= axd_b_p( 'Our experienced professionals bring deep technical knowledge and a passion for helping others. Every project we take on is guided by collaboration, reliability, and a commitment to real results.', 'axd-body' );
+$axd_right .= axd_b_buttons( array( array( 'Meet Our Leadership', '/leadership/', 'is-style-outline has-arrow' ) ) );
 echo axd_s_section( axd_b_cols( array( $axd_left, $axd_right ), 'axd-split is-top' ) );
 
 // Mission and vision.

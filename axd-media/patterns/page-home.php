@@ -19,7 +19,7 @@ $axd_hub = str_replace(
 	array( axd_img( 'hero-home-800.webp' ), axd_img( 'hero-home.webp' ) ),
 	(string) file_get_contents( get_theme_file_path( 'inc/hub.html' ) ) // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file.
 );
-$axd_left  = axd_b_p( 'Technology Consulting &amp; Solutions', 'axd-eyebrow is-light has-rule' );
+$axd_left  = axd_b_p( 'Technology &amp; AI Consulting · South Florida', 'axd-eyebrow is-light has-rule' );
 $axd_left .= axd_b_h( 1, '<span class="axd-h-t">Technology.</span> <span class="axd-h-i">Intelligence.</span> <span class="axd-h-n">Innovation.</span>', 'axd-statement' );
 $axd_left .= axd_b_p( 'Empowering organizations through strategic technology consulting, artificial intelligence, data analytics and custom digital solutions.', 'axd-lead' );
 $axd_left .= axd_b_buttons(

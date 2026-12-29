@@ -41,6 +41,9 @@ function axd_redirect_map() {
 		// Old blog posts (blog removed in the redesign).
 		'why-a-strong-it-presence-is-no-longer-optional'        => '/it-support-consulting/',
 		'how-technology-can-elevate-the-way-nonprofits-operate' => '/nonprofits/',
+
+		// Merged projects.
+		'projects/grant-program-reporting'                       => '/projects/connected-reporting-platform/',
 	);
 
 	/** Filter to add or change redirects from a plugin. */
@@ -76,3 +79,18 @@ function axd_maybe_redirect_old_url() {
 	exit;
 }
 add_action( 'template_redirect', 'axd_maybe_redirect_old_url', 1 );
+
+/**
+ * Pages that were renamed but still exist: send the old address to the new
+ * page (only the exact old address; child pages such as the digital business
+ * card at /team/alex-dueso/ are not affected).
+ */
+function axd_redirect_renamed_pages() {
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$map  = array( 'team' => 'leadership' );
+	if ( isset( $map[ $path ] ) && get_page_by_path( $map[ $path ] ) ) {
+		wp_safe_redirect( home_url( '/' . $map[ $path ] . '/' ), 301, 'AXD Media' );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'axd_redirect_renamed_pages', 1 );

@@ -161,28 +161,39 @@ add_action( 'after_switch_theme', 'axd_on_activate' );
  * @return string
  */
 function axd_project_filters_shortcode() {
-	$terms = get_terms(
-		array(
-			'taxonomy'   => 'axd_project_type',
-			'hide_empty' => true,
-		)
+	$groups = array(
+		'axd_project_type' => __( 'Solution', 'axd-media' ),
+		'axd_industry'     => __( 'Industry', 'axd-media' ),
 	);
-	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+	$html = '';
+	foreach ( $groups as $taxonomy => $label ) {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => $taxonomy,
+				'hide_empty' => true,
+			)
+		);
+		if ( is_wp_error( $terms ) || empty( $terms ) ) {
+			continue;
+		}
+		$id    = 'axd-filter-' . $taxonomy;
+		$html .= '<div class="axd-filtergroup">';
+		$html .= '<p class="axd-filtergroup__label" id="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</p>';
+		$html .= '<div class="axd-filters" role="group" aria-labelledby="' . esc_attr( $id ) . '" data-group="' . esc_attr( $taxonomy ) . '">';
+		$html .= '<button type="button" class="axd-filter is-active" aria-pressed="true" data-filter="all">' . esc_html__( 'All', 'axd-media' ) . '</button>';
+		foreach ( $terms as $term ) {
+			$html .= sprintf(
+				'<button type="button" class="axd-filter" aria-pressed="false" data-filter="%1$s">%2$s</button>',
+				esc_attr( $taxonomy . '-' . $term->slug ),
+				esc_html( $term->name )
+			);
+		}
+		$html .= '</div></div>';
+	}
+	if ( '' === $html ) {
 		return '';
 	}
-
-	$html  = '<div class="axd-filters" role="group" aria-label="' . esc_attr__( 'Filter projects', 'axd-media' ) . '">';
-	$html .= '<button type="button" class="axd-filter is-active" aria-pressed="true" data-filter="all">' . esc_html__( 'All Projects', 'axd-media' ) . '</button>';
-	foreach ( $terms as $term ) {
-		$html .= sprintf(
-			'<button type="button" class="axd-filter" aria-pressed="false" data-filter="%1$s">%2$s</button>',
-			esc_attr( 'axd_project_type-' . $term->slug ),
-			esc_html( $term->name )
-		);
-	}
-	$html .= '</div>';
-
-	return $html;
+	return '<div class="axd-filterbar">' . $html . '<p class="axd-filtercount" aria-live="polite"></p></div>';
 }
 add_shortcode( 'axd_project_filters', 'axd_project_filters_shortcode' );
 
@@ -266,3 +277,53 @@ function axd_projects_shortcode( $atts ) {
 	return $html . '</ul></div>';
 }
 add_shortcode( 'axd_projects', 'axd_projects_shortcode' );
+
+/**
+ * [axd_project_links] - on a project page, links to the matching solution
+ * and industry pages (internal links that help visitors and search engines).
+ *
+ * @return string
+ */
+function axd_project_links_shortcode() {
+	if ( ! is_singular( 'axd_project' ) ) {
+		return '';
+	}
+	$map = array(
+		'axd_project_type' => array(
+			'dashboards-reporting'   => array( 'Data Analytics & Business Intelligence', '/data-analytics-dashboards/' ),
+			'custom-applications'    => array( 'Custom Applications & Automation', '/custom-applications-ai/' ),
+			'automation-integration' => array( 'Custom Applications & Automation', '/custom-applications-ai/' ),
+			'websites'               => array( 'Websites & Digital Solutions', '/website-development/' ),
+			'ecommerce'              => array( 'Websites & Digital Solutions', '/website-development/' ),
+			'ai-solutions'           => array( 'AI Consulting & Strategy', '/ai-consulting-strategy/' ),
+		),
+		'axd_industry'     => array(
+			'healthcare'          => array( 'Healthcare', '/healthcare/' ),
+			'nonprofit'           => array( 'Nonprofits', '/nonprofits/' ),
+			'legal'               => array( 'Legal', '/legal/' ),
+			'business'            => array( 'Business & Professional Services', '/business-professional-services/' ),
+			'tourism-hospitality' => array( 'Business & Professional Services', '/business-professional-services/' ),
+		),
+	);
+	$links = array();
+	foreach ( $map as $taxonomy => $pairs ) {
+		$terms = get_the_terms( get_the_ID(), $taxonomy );
+		if ( ! $terms || is_wp_error( $terms ) ) {
+			continue;
+		}
+		foreach ( $terms as $t ) {
+			if ( isset( $pairs[ $t->slug ] ) ) {
+				$links[ $pairs[ $t->slug ][1] ] = $pairs[ $t->slug ][0];
+			}
+		}
+	}
+	if ( ! $links ) {
+		return '';
+	}
+	$html = '';
+	foreach ( $links as $url => $label ) {
+		$html .= '<li><a href="' . esc_url( home_url( $url ) ) . '">' . esc_html( $label ) . '</a></li>';
+	}
+	return '<div class="axd-projlinks"><p class="axd-eyebrow has-rule">Related Solutions</p><ul class="axd-linkchips">' . $html . '<li><a href="' . esc_url( home_url( '/contact/' ) ) . '">Schedule a Consultation</a></li></ul></div>';
+}
+add_shortcode( 'axd_project_links', 'axd_project_links_shortcode' );

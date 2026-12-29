@@ -38,21 +38,22 @@ function axd_seo_default_description() {
  */
 function axd_seo_descriptions() {
 	$map = array(
-		'home'                      => 'AXD Media is a technology consulting and solutions company offering AI consulting, data analytics and business intelligence, custom applications, websites, and IT strategy, cloud and security services.',
-		'ai-consulting-strategy'    => 'AI consulting for organizations of every size: readiness assessments, platform selection, implementation, governance, staff training, and AI-powered applications and analytics.',
-		'data-analytics-dashboards' => 'Power BI dashboards, business intelligence and reporting that bring your data together, with AI-assisted insights and clear governance.',
-		'custom-applications-ai'    => 'Custom software, business process automation and systems integration, built around the way your organization works.',
-		'website-development'       => 'Modern WordPress websites, e-commerce and online booking platforms, bilingual sites, accessibility and SEO foundations.',
-		'it-support-consulting'     => 'IT strategy and advisory, managed support, Microsoft 365 and Azure cloud solutions, networks, and cybersecurity and governance.',
-		'healthcare'                => 'Technology for healthcare organizations: quality and compliance applications, clinical and operational reporting, and secure systems that protect patient privacy.',
-		'nonprofits'                => 'Cost-effective technology for nonprofits: grant and program reporting, websites, custom applications and reliable IT support.',
-		'legal'                     => 'Technology for legal organizations: case management analytics, grant and financial reporting, digital intake and workflow automation.',
-		'our-work'                  => 'Explore AXD Media projects: dashboards, custom applications, websites, booking platforms and integrations for businesses, healthcare, nonprofits and legal teams.',
-		'about-us'                  => 'AXD Media brings more than 25 years of technology industry experience to consulting, data, software, websites and IT for organizations of every size.',
-		'contact'                   => 'Contact AXD Media to schedule a consultation about AI, data analytics, custom applications, websites or IT strategy.',
-		'support'                   => 'Existing AXD Media clients can open a support case and receive a case number to track their request.',
-		'team'                      => 'Meet the people behind AXD Media.',
-		'alex-dueso'                => 'Digital business card for Alex Dueso, Founder & Technology Consultant at AXD Media Technologies.',
+		'home'                           => 'Technology, AI and data consulting for businesses, healthcare organizations, nonprofits and legal teams in South Florida and nationwide.',
+		'ai-consulting-strategy'         => 'Practical AI consulting: readiness assessments, platform selection, Copilot and ChatGPT rollout, governance, training and AI-powered applications.',
+		'data-analytics-dashboards'      => 'Power BI dashboards and business intelligence that connect your systems, from executive KPIs to grant and health center reporting.',
+		'custom-applications-ai'         => 'Custom web applications, workflow automation and systems integration, built around how your team works.',
+		'website-development'            => 'WordPress websites, e-commerce, booking platforms and bilingual sites, designed for performance, accessibility and search.',
+		'it-support-consulting'          => 'IT strategy, Microsoft 365 and Azure, network oversight and cybersecurity guidance for growing organizations.',
+		'healthcare'                     => 'Technology, reporting and AI guidance for health centers and healthcare organizations, with patient privacy and HIPAA in mind.',
+		'nonprofits'                     => 'Grant and program reporting, websites, applications and IT for nonprofits, built for tight budgets and funder requirements.',
+		'legal'                          => 'LegalServer reporting, Power BI dashboards, digital intake and workflow automation for legal service organizations.',
+		'business-professional-services' => 'Technology consulting, AI, automation, websites and IT for small and midsize businesses, professional firms and hospitality companies.',
+		'leadership'                     => 'Alex Dueso leads AXD Media with about 25 years of experience in technology management, healthcare technology and executive leadership.',
+		'our-work'                       => 'Case studies in dashboards, custom applications, websites, booking platforms and integrations across healthcare, nonprofit, legal and business.',
+		'about-us'                       => 'AXD Media brings more than 25 years of technology industry experience to consulting, data, software, websites and IT for organizations of every size.',
+		'contact'                        => 'Contact AXD Media to schedule a consultation about AI, data analytics, custom applications, websites or IT strategy.',
+		'support'                        => 'Existing AXD Media clients can open a support case and receive a case number to track their request.',
+		'alex-dueso'                     => 'Digital business card for Alex Dueso, Founder & Technology Consultant at AXD Media Technologies.',
 	);
 	return apply_filters( 'axd_seo_descriptions', $map );
 }
@@ -98,6 +99,55 @@ function axd_seo_image() {
 }
 
 /**
+ * Search titles (kept under 60 characters), by page or project slug. The
+ * visible headline on the page is not affected.
+ *
+ * @return array<string,string>
+ */
+function axd_seo_titles() {
+	return apply_filters(
+		'axd_seo_titles',
+		array(
+			'ai-consulting-strategy'         => 'AI Consulting & Strategy for Organizations | AXD Media',
+			'data-analytics-dashboards'      => 'Power BI & Business Intelligence Consulting | AXD Media',
+			'custom-applications-ai'         => 'Custom Software & Process Automation | AXD Media',
+			'website-development'            => 'Website Development, E-commerce & Booking | AXD Media',
+			'it-support-consulting'          => 'IT Strategy, Cloud & Cybersecurity Consulting | AXD Media',
+			'healthcare'                     => 'Healthcare & FQHC Technology Consulting | AXD Media',
+			'nonprofits'                     => 'Nonprofit Technology Consulting & Reporting | AXD Media',
+			'legal'                          => 'Legal Aid Technology & LegalServer Reporting | AXD Media',
+			'business-professional-services' => 'Technology Consulting for Businesses & Firms | AXD Media',
+			'leadership'                     => 'Alex Dueso, Founder & CEO | AXD Media',
+			'our-work'                       => 'Technology Projects & Case Studies | AXD Media',
+			'metaflor-digital-product-catalog-customer-credit-application' => 'Metaflor: Digital Catalog & Credit Application | AXD Media',
+			'lobeloo-personalized-earring-subscription-experience' => 'Lobeloo: Earring Subscription Website | AXD Media',
+			'spanish-link-services-online-translation-request-document-submission-portal' => 'Spanish Link: Translation Request Portal | AXD Media',
+			'venetia-villas-resident-services-community-workflow-automation' => 'Venetia Villas: Resident Services Automation | AXD Media',
+			'serenity-crown-tours-tourism-website-online-booking-platform' => 'Serenity Crown Tours: Booking Website | AXD Media',
+			'connected-reporting-platform'   => 'Legal Services Reporting & Analytics | AXD Media',
+		)
+	);
+}
+
+/**
+ * Use the search title map for singular pages.
+ *
+ * @param string $title Title (empty to let WordPress build it).
+ * @return string
+ */
+function axd_seo_pre_title( $title ) {
+	if ( is_singular() && ! is_front_page() ) {
+		$map  = axd_seo_titles();
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		if ( isset( $map[ $slug ] ) ) {
+			return $map[ $slug ];
+		}
+	}
+	return $title;
+}
+add_filter( 'pre_get_document_title', 'axd_seo_pre_title' );
+
+/**
  * Front page title: brand statement instead of the bare site name.
  *
  * @param array $parts Title parts.
@@ -106,7 +156,7 @@ function axd_seo_image() {
 function axd_seo_title_parts( $parts ) {
 	if ( is_front_page() ) {
 		$parts['title']   = get_bloginfo( 'name' );
-		$parts['tagline'] = 'Technology. Intelligence. Innovation.';
+		$parts['tagline'] = 'Technology & AI Consulting in South Florida';
 	}
 	return $parts;
 }
@@ -174,7 +224,16 @@ function axd_seo_schema() {
 		'slogan'      => 'Technology. Intelligence. Innovation.',
 		'email'       => 'info@axdmedia.com',
 		'telephone'   => '+1-305-929-3239',
-		'areaServed'  => 'Worldwide',
+		'legalName'   => 'AXD Media Technologies, LLC',
+		'founder'     => array( '@id' => $home . '#alex-dueso' ),
+		'areaServed'  => array(
+			array( '@type' => 'AdministrativeArea', 'name' => 'Miami-Dade County, Florida' ),
+			array( '@type' => 'AdministrativeArea', 'name' => 'Broward County, Florida' ),
+			array( '@type' => 'City', 'name' => 'Fort Lauderdale, Florida' ),
+			array( '@type' => 'City', 'name' => 'Weston, Florida' ),
+			array( '@type' => 'City', 'name' => 'Miami, Florida' ),
+			array( '@type' => 'Country', 'name' => 'United States' ),
+		),
 		'knowsAbout'  => array( 'Artificial intelligence consulting', 'Business intelligence', 'Data analytics', 'Custom software development', 'Business process automation', 'Cloud solutions', 'Cybersecurity', 'Website development', 'IT strategy' ),
 	);
 	$graph = array(
@@ -204,7 +263,26 @@ function axd_seo_schema() {
 				'description' => axd_seo_description(),
 				'url'         => get_permalink( $post ),
 				'provider'    => array( '@id' => $home . '#organization' ),
-				'areaServed'  => 'Worldwide',
+				'areaServed'  => 'South Florida and nationwide',
+			);
+		}
+		if ( in_array( $post->post_name, array( 'leadership', 'alex-dueso' ), true ) ) {
+			$graph[] = array(
+				'@type'    => 'Person',
+				'@id'      => $home . '#alex-dueso',
+				'name'     => 'Alex Dueso',
+				'jobTitle' => 'Founder & CEO',
+				'worksFor' => array( '@id' => $home . '#organization' ),
+				'url'      => home_url( '/leadership/' ),
+				'image'    => get_theme_file_uri( 'assets/images/profile-alex-dueso.webp' ),
+				'knowsAbout' => array( 'Healthcare technology', 'Information technology management', 'Cloud technologies', 'Cybersecurity', 'Electronic health records', 'Business intelligence', 'Business process automation', 'AI consulting', 'Digital transformation' ),
+			);
+		}
+		$faq = axd_seo_faq_items( $post->post_content );
+		if ( $faq ) {
+			$graph[] = array(
+				'@type'      => 'FAQPage',
+				'mainEntity' => $faq,
 			);
 		}
 		$crumbs = array(
@@ -246,3 +324,141 @@ function axd_seo_schema() {
 		'@graph'   => $graph,
 	);
 }
+
+/**
+ * FAQ questions and answers found in a page's FAQ blocks.
+ *
+ * @param string $content Post content.
+ * @return array
+ */
+function axd_seo_faq_items( $content ) {
+	if ( false === strpos( $content, 'axd-faq' ) ) {
+		return array();
+	}
+	preg_match_all( '#<details class="wp-block-details axd-faq"><summary>(.*?)</summary>(.*?)</details>#s', $content, $m, PREG_SET_ORDER );
+	$out = array();
+	foreach ( $m as $row ) {
+		$q = trim( wp_strip_all_tags( html_entity_decode( $row[1] ) ) );
+		$a = trim( wp_strip_all_tags( html_entity_decode( preg_replace( '/<!--.*?-->/s', '', $row[2] ) ) ) );
+		if ( $q && $a ) {
+			$out[] = array(
+				'@type'          => 'Question',
+				'name'           => $q,
+				'acceptedAnswer' => array(
+					'@type' => 'Answer',
+					'text'  => $a,
+				),
+			);
+		}
+	}
+	return $out;
+}
+
+/**
+ * Keep thin or utility pages out of search results: project category
+ * archives, thank-you pages and the old Team page.
+ *
+ * @param array $robots Robots directives.
+ * @return array
+ */
+function axd_seo_robots( $robots ) {
+	$noindex = is_tax( array( 'axd_project_type', 'axd_industry' ) ) || is_post_type_archive( 'axd_project' );
+	if ( is_page() ) {
+		$path    = get_page_uri( get_queried_object_id() );
+		$noindex = $noindex || in_array( $path, array( 'contact/thank-you', 'support/case-submitted', 'team' ), true );
+	}
+	if ( $noindex ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+		unset( $robots['max-image-preview'] );
+	}
+	return $robots;
+}
+add_filter( 'wp_robots', 'axd_seo_robots' );
+
+/**
+ * Sitemap: drop the category archives and utility pages.
+ */
+add_filter(
+	'wp_sitemaps_taxonomies',
+	static function ( $taxonomies ) {
+		unset( $taxonomies['axd_project_type'], $taxonomies['axd_industry'] );
+		return $taxonomies;
+	}
+);
+add_filter(
+	'wp_sitemaps_posts_query_args',
+	static function ( $args, $post_type ) {
+		if ( 'page' !== $post_type ) {
+			return $args;
+		}
+		$ids = array();
+		foreach ( array( 'contact/thank-you', 'support/case-submitted', 'team' ) as $path ) {
+			$page = get_page_by_path( $path );
+			if ( $page ) {
+				$ids[] = $page->ID;
+			}
+		}
+		if ( $ids ) {
+			$args['post__not_in'] = array_merge( $args['post__not_in'] ?? array(), $ids );
+		}
+		return $args;
+	},
+	10,
+	2
+);
+
+/**
+ * /llms.txt: a plain-text summary of AXD Media for AI tools (an emerging,
+ * optional convention). Generated from the same facts as the site.
+ */
+function axd_seo_llms_txt() {
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	if ( 'llms.txt' !== $path ) {
+		return;
+	}
+	$h     = home_url( '/' );
+	$lines = array(
+		'# AXD Media',
+		'',
+		'> ' . axd_seo_default_description() . ' Based in South Florida (Miami, Broward County, Fort Lauderdale, Weston), serving clients nationwide.',
+		'',
+		'AXD Media Technologies, LLC is led by founder and CEO Alex Dueso, with about 25 years of experience in information technology, technology management and healthcare technology leadership.',
+		'',
+		'## Solutions',
+		'- [AI Consulting & Strategy](' . $h . 'ai-consulting-strategy/): ' . axd_seo_descriptions()['ai-consulting-strategy'],
+		'- [Data Analytics & Business Intelligence](' . $h . 'data-analytics-dashboards/): ' . axd_seo_descriptions()['data-analytics-dashboards'],
+		'- [Custom Applications & Automation](' . $h . 'custom-applications-ai/): ' . axd_seo_descriptions()['custom-applications-ai'],
+		'- [Websites & Digital Solutions](' . $h . 'website-development/): ' . axd_seo_descriptions()['website-development'],
+		'- [IT Strategy, Cloud & Security](' . $h . 'it-support-consulting/): ' . axd_seo_descriptions()['it-support-consulting'],
+		'',
+		'## Industries',
+		'- [Healthcare](' . $h . 'healthcare/)',
+		'- [Nonprofits](' . $h . 'nonprofits/)',
+		'- [Legal](' . $h . 'legal/)',
+		'- [Business & Professional Services](' . $h . 'business-professional-services/)',
+		'',
+		'## Company',
+		'- [Our Work](' . $h . 'our-work/): case studies',
+		'- [Leadership](' . $h . 'leadership/)',
+		'- [About](' . $h . 'about-us/)',
+		'- [Contact](' . $h . 'contact/): info@axdmedia.com, (305) 929-3239',
+	);
+	status_header( 200 );
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	echo implode( "\n", $lines ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plain text.
+	exit;
+}
+add_action( 'template_redirect', 'axd_seo_llms_txt', 0 );
+
+/**
+ * No user sitemap: usernames stay private (see inc/security.php).
+ */
+add_filter(
+	'wp_sitemaps_add_provider',
+	static function ( $provider, $name ) {
+		return 'users' === $name ? false : $provider;
+	},
+	10,
+	2
+);

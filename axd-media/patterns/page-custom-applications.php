@@ -67,5 +67,30 @@ echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.Output
 			),
 		),
 		'related'          => 'custom-applications',
+		'who'              => array(
+			'eyebrow' => 'Who It’s For',
+			'title' => 'When Off-the-Shelf <span class="axd-grad">Doesn’t Fit</span>',
+			'paras' => array(
+				'Custom software makes sense when your team relies on spreadsheets, email and manual steps to run a process that matters, or when the tools you already pay for don’t talk to each other.',
+				'We build web applications, staff portals, request and booking systems, and automated workflows for businesses, healthcare organizations, nonprofits and legal teams, and we connect them to the systems you already use.',
+				'Based in South Florida, we support organizations in Miami, Broward County, Fort Lauderdale and Weston, and work with clients nationwide.',
+			),
+			'checks' => array( 'Replace spreadsheets and paper forms', 'Automate approvals and notifications', 'Connect separate systems', 'Give staff one place to work' ),
+		),
+		'faq'              => array(
+			array(
+				'How do we know if we need custom software?',
+				'If a process depends on spreadsheets, re-typing data or chasing approvals by email, it is worth a conversation. Sometimes configuring a tool you already have is the better answer, and we’ll tell you so.',
+			),
+			array( 'Can a custom application connect to our existing tools?', 'In most cases, yes. We integrate with common platforms through their APIs or data exports.' ),
+			array( 'Who owns the application?', 'You do. We document what we build so your organization isn’t locked in.' ),
+			array( 'What happens after launch?', 'We provide support and improvements as your needs change.' ),
+		),
+		'links'            => array(
+			array( 'Healthcare', '/healthcare/' ),
+			array( 'Nonprofits', '/nonprofits/' ),
+			array( 'Legal', '/legal/' ),
+			array( 'Business & Professional Services', '/business-professional-services/' ),
+		),
 	)
 );

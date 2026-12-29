@@ -50,6 +50,22 @@ echo axd_s_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEsc
 	'is-alt'
 );
 
+// Use cases by department (potential, not delivered work).
+echo axd_s_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	axd_s_head( 'Where AI Helps', 'Practical Uses Across <span class="axd-grad">Your Organization</span>', 'Examples of where organizations commonly use AI. Every engagement starts by confirming which of these fit your goals, data and policies.' )
+	. axd_s_tiles(
+		array(
+			array( 'headset', 'blue', 'Client & Patient Service', 'Draft replies to common questions, summarize long email threads, and route requests to the right person faster.' ),
+			array( 'file-chart', 'purple', 'Reporting & Analysis', 'Ask questions of your data in plain language, summarize trends for leadership, and spot unusual results sooner.' ),
+			array( 'repeat', 'blue', 'Operations', 'Turn meeting notes into action items, draft standard documents, and reduce repetitive data entry.' ),
+			array( 'team', 'purple', 'Staff Productivity', 'Use Microsoft Copilot or ChatGPT safely for writing, research and planning, with clear guidelines.' ),
+			array( 'shield-check', 'blue', 'Compliance Support', 'Organize policies and checklists, and prepare first drafts for human review, never final decisions.' ),
+			array( 'code', 'purple', 'Custom AI Features', 'Add AI-powered search, summaries or classification to your own applications where it adds clear value.' ),
+		),
+		3
+	)
+);
+
 // Approach.
 $axd_steps = '';
 foreach ( array(
@@ -110,21 +126,24 @@ echo axd_s_quote_split( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNo
 
 // Who we serve.
 echo axd_s_section( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	axd_s_head( 'Who We Serve', 'For Organizations of <span class="axd-grad">Every Size</span>', 'Small and midsize businesses, healthcare organizations, nonprofits, legal organizations and other professional services. Our AI consulting isn’t limited to particular industries.' ),
+	axd_s_head( 'Who We Serve', 'For Organizations of <span class="axd-grad">Every Size</span>', 'Small and midsize businesses, healthcare organizations, nonprofits, legal organizations and other professional services. We’re based in South Florida, serving Miami, Broward County, Fort Lauderdale and Weston, and work with clients nationwide.' ),
 	'is-tight-top'
 );
 
+// Industries.
+echo axd_s_links( 'By Industry', 'AI Guidance for <span class="axd-grad">Your Industry</span>', array( array( 'Healthcare', '/healthcare/' ), array( 'Nonprofits', '/nonprofits/' ), array( 'Legal', '/legal/' ), array( 'Business & Professional Services', '/business-professional-services/' ), array( 'Data Analytics & BI', '/data-analytics-dashboards/' ), array( 'Custom Applications & Automation', '/custom-applications-ai/' ) ), '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+
 // FAQ.
-$axd_faq = '';
-foreach ( array(
-	array( 'Do we need a large budget to start with AI?', 'No. Many organizations start with an assessment and one focused pilot, then grow from there.' ),
-	array( 'Is our data safe with AI tools?', 'It depends on the tool and how it’s configured. We help you choose business-grade options and set clear rules on what information may be used.' ),
-	array( 'Which AI platform should we use?', 'There’s no single answer. We compare options against your systems, security needs and budget before recommending one.' ),
-	array( 'Can you train our staff?', 'Yes. Training and adoption support are part of every rollout we plan.' ),
-) as $axd_q ) {
-	$axd_faq .= "<!-- wp:details {\"className\":\"axd-faq\"} -->\n<details class=\"wp-block-details axd-faq\"><summary>" . esc_html( $axd_q[0] ) . "</summary><!-- wp:paragraph -->\n<p>" . esc_html( $axd_q[1] ) . "</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n";
-}
-echo axd_s_section( axd_s_head( 'FAQ', 'Frequently Asked <span class="axd-grad">Questions</span>' ) . axd_b_group( $axd_faq, 'axd-faqs' ), 'is-alt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo axd_s_faq( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	array(
+		array( 'Do we need a large budget to start with AI?', 'No. Many organizations start with an assessment and one focused pilot, then grow from there.' ),
+		array( 'Is our data safe with AI tools?', 'It depends on the tool and how it’s configured. We help you choose business-grade options and set clear rules on what information may be used.' ),
+		array( 'Which AI platform should we use?', 'There’s no single answer. We compare options such as Microsoft Copilot, ChatGPT and Claude against your systems, security needs and budget before recommending one.' ),
+		array( 'Can you train our staff?', 'Yes. Training and adoption support are part of every rollout we plan.' ),
+		array( 'What is an AI readiness assessment?', 'A short review of your goals, data, systems, policies and staff skills that identifies where AI can help first and what needs to be in place before you start.' ),
+		array( 'Do you work with organizations outside South Florida?', 'Yes. We’re based in South Florida and work with clients nationwide, mostly remotely.' ),
+	)
+);
 
 // CTA.
 echo axd_s_cta( 'Ready to explore what AI can do for your organization? Let’s talk through your goals, your data and the opportunities worth pursuing first.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

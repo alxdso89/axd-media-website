@@ -58,7 +58,7 @@ class AXD_SD_Forms {
 				. '<div class="axd-sd-case"><span>' . esc_html__( 'Your case number', 'axd-support-desk' ) . '</span><strong>' . esc_html( $done ) . '</strong></div>'
 				. '<p>' . esc_html__( 'We’ve emailed you a confirmation with this case number. You’ll get an email update each time your case is updated.', 'axd-support-desk' )
 				. ( $phone ? ' ' . sprintf( /* translators: %s: phone */ esc_html__( 'For urgent issues, call %s.', 'axd-support-desk' ), esc_html( $phone ) ) : '' ) . '</p>'
-				. '<p><a class="axd-sd-link" href="' . esc_url( remove_query_arg( 'axd_done' ) ) . '#case">' . esc_html__( 'Open another case', 'axd-support-desk' ) . '</a></p>'
+				. '<p><a class="axd-sd-link" href="' . esc_url( home_url( '/support/' ) ) . '#case">' . esc_html__( 'Open another case', 'axd-support-desk' ) . '</a></p>'
 				. '</div>';
 		}
 
@@ -135,7 +135,7 @@ class AXD_SD_Forms {
 				. '<span class="axd-sd-ok" aria-hidden="true"></span>'
 				. '<h3>' . esc_html__( 'Thank you. Your message is on its way.', 'axd-support-desk' ) . '</h3>'
 				. '<p>' . esc_html__( 'We’ll review your message and follow up by email or phone.', 'axd-support-desk' ) . '</p>'
-				. '<p><a class="axd-sd-link" href="' . esc_url( remove_query_arg( 'axd_done' ) ) . '#contact-form">' . esc_html__( 'Send another message', 'axd-support-desk' ) . '</a></p>'
+				. '<p><a class="axd-sd-link" href="' . esc_url( home_url( '/contact/' ) ) . '#contact-form">' . esc_html__( 'Send another message', 'axd-support-desk' ) . '</a></p>'
 				. '</div>';
 		}
 
@@ -309,6 +309,23 @@ class AXD_SD_Forms {
 			}
 			AXD_SD_Mailer::inquiry_created( $id, $data );
 			$token = self::token( 'contact', '1' );
+		}
+
+		// Send successful submissions to a dedicated thank-you page when one exists,
+		// so analytics can count each submission as a page view (a conversion).
+		$thanks = apply_filters(
+			'axd_sd_thank_you_paths',
+			array(
+				'axd_sd_support' => 'support/case-submitted',
+				'axd_sd_contact' => 'contact/thank-you',
+			)
+		);
+		if ( ! empty( $thanks[ $action ] ) ) {
+			$page = get_page_by_path( $thanks[ $action ] );
+			if ( $page && 'publish' === $page->post_status ) {
+				$return = get_permalink( $page );
+				$anchor = '';
+			}
 		}
 
 		wp_safe_redirect( add_query_arg( 'axd_done', $token, remove_query_arg( 'axd_err', $return ) ) . $anchor );

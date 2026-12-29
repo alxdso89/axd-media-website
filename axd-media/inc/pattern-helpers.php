@@ -445,6 +445,85 @@ function axd_s_feature( $o ) {
 }
 
 /**
+ * FAQ section (questions are marked up for search engines by inc/seo.php).
+ *
+ * @param array  $items List of [ question, answer ].
+ * @param string $title Title HTML.
+ * @param string $extra Section classes.
+ * @return string
+ */
+function axd_s_faq( $items, $title = 'Frequently Asked <span class="axd-grad">Questions</span>', $extra = 'is-alt' ) {
+	$faq = '';
+	foreach ( $items as $q ) {
+		$faq .= "<!-- wp:details {\"className\":\"axd-faq\"} -->\n<details class=\"wp-block-details axd-faq\"><summary>" . esc_html( $q[0] ) . "</summary><!-- wp:paragraph -->\n<p>" . esc_html( $q[1] ) . "</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n";
+	}
+	return axd_s_section( axd_s_head( 'FAQ', $title ) . axd_b_group( $faq, 'axd-faqs' ), $extra );
+}
+
+/**
+ * Two-column text section: heading left, paragraphs and an optional
+ * checklist right.
+ *
+ * @param array $o eyebrow, title, paras[], checks[], extra.
+ * @return string
+ */
+function axd_s_textcols( $o ) {
+	$left  = axd_b_p( esc_html( $o['eyebrow'] ), 'axd-eyebrow has-rule' );
+	$left .= axd_b_h( 2, $o['title'] );
+	$right = '';
+	foreach ( $o['paras'] as $para ) {
+		$right .= axd_b_p( $para, 'axd-body' );
+	}
+	if ( ! empty( $o['checks'] ) ) {
+		$right .= axd_b_list( array_map( 'esc_html', $o['checks'] ), 'axd-checks' );
+	}
+	return axd_s_section( axd_b_cols( array( $left, $right ), 'axd-split is-top' ), $o['extra'] ?? '' );
+}
+
+/**
+ * "AI in your industry" section. Potential use cases are labelled as such;
+ * delivered work is shown separately so the two are never confused.
+ *
+ * @param array $o title, intro, uses (list of [ icon, title, text ]), guard (title, items[]), delivered (HTML sentence).
+ * @return string
+ */
+function axd_s_ai_industry( $o ) {
+	$head  = axd_s_head( 'AI in Your Industry', $o['title'], $o['intro'] );
+	$cards = '';
+	foreach ( $o['uses'] as $u ) {
+		$card   = axd_b_icon( $u[0], 'blue', 'is-sm' );
+		$card  .= axd_b_h( 3, esc_html( $u[1] ) );
+		$card  .= axd_b_p( esc_html( $u[2] ) );
+		$cards .= axd_b_group( $card, 'axd-tile' );
+	}
+	$label  = axd_b_p( 'Potential use cases: examples of where AI can help, planned with you before anything is built.', 'axd-ai-label' );
+	$guard  = axd_b_p( esc_html( $o['guard']['title'] ), 'axd-aiguard__title' );
+	$guard .= axd_b_list( array_map( 'esc_html', $o['guard']['items'] ), 'axd-ticks' );
+	$side   = axd_b_group( $guard, 'axd-aiguard' );
+	$side  .= axd_b_group( axd_b_p( 'What we’ve delivered', 'axd-aiguard__title' ) . axd_b_p( $o['delivered'] ), 'axd-aiguard is-delivered' );
+	$body   = axd_b_cols( array( $label . axd_b_group( $cards, 'axd-grid-2' ), $side ), 'axd-ai-cols' );
+	$cta    = axd_b_buttons( array( array( 'Explore AI Consulting', '/ai-consulting-strategy/', 'has-arrow' ) ), 'axd-center' );
+	return axd_s_section( $head . $body . $cta );
+}
+
+/**
+ * A row of link chips (internal links to related pages).
+ *
+ * @param string $eyebrow Eyebrow.
+ * @param string $title   Title HTML.
+ * @param array  $links   List of [ label, url ].
+ * @param string $extra   Section classes.
+ * @return string
+ */
+function axd_s_links( $eyebrow, $title, $links, $extra = 'is-tight-top' ) {
+	$items = array();
+	foreach ( $links as $l ) {
+		$items[] = '<a href="' . esc_url( $l[1] ) . '">' . esc_html( $l[0] ) . '</a>';
+	}
+	return axd_s_section( axd_s_head( $eyebrow, $title ) . axd_b_list( $items, 'axd-linkchips' ), $extra );
+}
+
+/**
  * A full Solutions page (hero, approach, challenges, collaboration,
  * feature panel, CTA).
  *
@@ -453,6 +532,9 @@ function axd_s_feature( $o ) {
  */
 function axd_s_solution_page( $o ) {
 	$out  = axd_s_hero( $o['hero'] );
+	if ( ! empty( $o['who'] ) ) {
+		$out .= axd_s_textcols( $o['who'] );
+	}
 	$out .= axd_s_approach( $o['approach'] );
 	$out .= axd_s_section(
 		axd_s_head( 'How We Help', $o['challenges_title'] ) . axd_s_tiles( $o['challenges'] ),
@@ -465,6 +547,12 @@ function axd_s_solution_page( $o ) {
 	$out .= axd_s_feature( $o['feature'] );
 	if ( ! empty( $o['related'] ) ) {
 		$out .= axd_s_related( 'Related Work', 'Projects We’ve <span class="axd-grad">Delivered</span>', $o['related'] );
+	}
+	if ( ! empty( $o['faq'] ) ) {
+		$out .= axd_s_faq( $o['faq'] );
+	}
+	if ( ! empty( $o['links'] ) ) {
+		$out .= axd_s_links( 'Industries We Serve', 'Solutions for <span class="axd-grad">Your Industry</span>', $o['links'], '' );
 	}
 	$out .= axd_s_cta( $o['cta'] ?? 'Have a project, challenge, or idea? Let’s talk about how AXD can help.' );
 	return $out;

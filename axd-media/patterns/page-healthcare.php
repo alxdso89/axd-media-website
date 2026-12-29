@@ -90,3 +90,73 @@ echo axd_s_feature(
 		'img_class' => 'is-photo-wide',
 	)
 );
+
+// Experience and service area.
+echo axd_s_textcols(
+	array(
+		'eyebrow' => 'Our Experience',
+		'title'   => 'Healthcare Technology <span class="axd-grad">Leadership</span>',
+		'paras'   => array(
+			'AXD Media is led by a technology executive with extensive healthcare experience, including information systems leadership and support for federally qualified health centers (FQHCs) and community health organizations.',
+			'That experience covers electronic health records and systems integration, clinical and operational reporting, enterprise infrastructure, cloud technologies and cybersecurity, so we understand both the technology and the realities of a busy care team.',
+			'We support healthcare organizations across South Florida, including Miami, Broward County, Fort Lauderdale and Weston, and work with health centers nationwide.',
+		),
+		'checks'  => array(
+			'Federally qualified health centers',
+			'Community and behavioral health',
+			'Clinics and medical practices',
+			'Healthcare nonprofits',
+		),
+		'extra'   => 'is-alt',
+	)
+);
+
+// AI in this industry: potential use cases, kept separate from delivered work.
+echo axd_s_ai_industry(
+	array(
+		'title'     => 'Responsible AI for <span class="axd-grad">Healthcare Teams</span>',
+		'intro'     => 'AI can reduce administrative work, but in healthcare it has to protect patient privacy and keep clinicians in control.',
+		'uses'      => array(
+			array( 'file-chart', 'Documentation Support', 'Draft summaries of meeting notes, policies and non-clinical documents for staff to review and finalize.' ),
+			array( 'chart-line', 'Quality & Reporting Insights', 'Help analysts explore quality and operational data faster, with every figure checked against the source.' ),
+			array( 'headset', 'Patient Access Workflows', 'Draft responses to common scheduling and access questions for staff approval, reducing time spent on routine messages.' ),
+			array( 'shield-check', 'Policy & Compliance Assistance', 'Organize policies and audit checklists, and prepare first drafts for compliance staff to review.' ),
+		),
+		'guard'     => array(
+			'title' => 'Safeguards we plan for',
+			'items' => array(
+				'No patient information in any tool without a signed Business Associate Agreement (BAA)',
+				'Human review of every AI output that affects care or records',
+				'Role-based access and audit logs',
+				'Clear acceptable-use policies and staff training',
+			),
+		),
+		'delivered' => 'We’ve built secure healthcare applications and reporting, such as a <a href="/projects/healthcare-quality-compliance-audit-platform/">quality and compliance audit platform</a> with automated compliance dashboards. These projects don’t use AI; they create the reliable data foundation AI tools depend on.',
+	)
+);
+
+// Related projects.
+echo axd_s_section(
+	axd_s_head( 'Related Work', 'Projects for <span class="axd-grad">Healthcare Organizations</span>' )
+	. axd_b_shortcode( '[axd_projects count="3" industry="healthcare"]' )
+	. axd_b_buttons( array( array( 'View All Projects', '/our-work/', 'is-style-outline has-arrow' ) ), 'axd-center' ),
+	'is-tight-top'
+);
+
+// FAQ.
+echo axd_s_faq( array(
+		array( 'Do you work with federally qualified health centers?', 'Yes. Our leadership has direct experience supporting FQHCs and community health organizations, including reporting, systems integration and IT operations.' ),
+		array( 'Can you build dashboards from our EHR data?', 'In most cases, yes. We work with the data your electronic health record and other systems can export or share, and build reports in Power BI.' ),
+		array( 'How do you protect patient information?', 'We limit access by role, keep audit trails, avoid collecting patient-identifying information where it isn’t needed, and follow your organization’s HIPAA policies.' ),
+		array( 'Can AI be used safely in healthcare?', 'Yes, with the right tools and safeguards: business-grade platforms with a signed BAA, clear policies, and human review of results.' ),
+	) );
+
+// Services used most in this industry.
+echo axd_s_links( 'How We Help', 'Explore Our <span class="axd-grad">Solutions</span>', array(
+		array( 'AI Consulting & Strategy', '/ai-consulting-strategy/' ),
+		array( 'Data Analytics & Business Intelligence', '/data-analytics-dashboards/' ),
+		array( 'Custom Applications & Automation', '/custom-applications-ai/' ),
+		array( 'Websites & Digital Solutions', '/website-development/' ),
+		array( 'IT Strategy, Cloud & Security', '/it-support-consulting/' ),
+	), '' );
+echo axd_s_section( axd_b_buttons( array( array( 'Schedule a Consultation', '/contact/', 'has-arrow' ) ), 'axd-center' ), 'is-tight-top' );

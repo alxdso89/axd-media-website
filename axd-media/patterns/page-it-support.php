@@ -66,5 +66,30 @@ echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.Output
 				array( 'shield-check', 'purple', 'Cybersecurity & Governance', array( 'Security reviews and multi-factor sign-in', 'Backup and recovery planning', 'Policies and staff awareness' ) ),
 			),
 		),
+		'who'              => array(
+			'eyebrow' => 'Who It’s For',
+			'title' => 'IT Leadership Without <span class="axd-grad">a Full Department</span>',
+			'paras' => array(
+				'Growing organizations need dependable technology and someone who can plan ahead, but not every organization needs a full-time IT department. We provide IT strategy consulting, managed support and security guidance for businesses, health centers, nonprofits and legal organizations.',
+				'Our work spans Microsoft 365 and Azure, Google Workspace, networks, backup and recovery, and cybersecurity, with clear recommendations your leadership can act on.',
+				'Based in South Florida, we support organizations in Miami, Broward County, Fort Lauderdale and Weston, and work with clients nationwide.',
+			),
+			'checks' => array( 'Technology planning and budgeting', 'Microsoft 365 and cloud setup', 'Cybersecurity reviews and multi-factor sign-in', 'Backup and recovery planning' ),
+		),
+		'faq'              => array(
+			array( 'Do you offer ongoing support or one-time projects?', 'Both. Some clients need a technology plan or a migration; others want ongoing support and advice.' ),
+			array( 'Can you work alongside our existing IT provider?', 'Yes. We often coordinate with vendors and internal staff.' ),
+			array(
+				'Where should a small business start with cybersecurity?',
+				'Usually with multi-factor sign-in, reliable backups, up-to-date devices and staff awareness. We review your setup and set priorities.',
+			),
+			array( 'Do you support organizations outside South Florida?', 'Yes. Much of our work is done remotely for clients nationwide.' ),
+		),
+		'links'            => array(
+			array( 'Healthcare', '/healthcare/' ),
+			array( 'Nonprofits', '/nonprofits/' ),
+			array( 'Legal', '/legal/' ),
+			array( 'Business & Professional Services', '/business-professional-services/' ),
+		),
 	)
 );

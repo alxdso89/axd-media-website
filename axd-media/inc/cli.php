@@ -36,6 +36,10 @@ class AXD_CLI_Command {
 			'it-support-consulting'      => array( 'IT Strategy, Cloud & Security', 'axd-media/page-it-support', '' ),
 			'contact'                    => array( 'Contact', 'axd-media/page-contact', '' ),
 			'support'                    => array( 'Support', 'axd-media/page-support', '' ),
+			'business-professional-services' => array( 'Business & Professional Services', 'axd-media/page-business', '' ),
+			'leadership'                 => array( 'Leadership', 'axd-media/page-leadership', '' ),
+			'contact/thank-you'          => array( 'Thank You', 'axd-media/page-thanks-contact', '' ),
+			'support/case-submitted'     => array( 'Case Submitted', 'axd-media/page-thanks-support', '' ),
 		);
 	}
 
@@ -86,11 +90,23 @@ class AXD_CLI_Command {
 				continue;
 			}
 
+			$parent = 0;
+			$name   = $slug;
+			if ( false !== strpos( $slug, '/' ) ) {
+				$parent_page = get_page_by_path( dirname( $slug ), OBJECT, 'page' );
+				if ( ! $parent_page ) {
+					WP_CLI::warning( "Parent of /{$slug}/ not found; skipping." );
+					continue;
+				}
+				$parent = $parent_page->ID;
+				$name   = basename( $slug );
+			}
 			$postarr = array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
 				'post_title'   => $title,
-				'post_name'    => $slug,
+				'post_name'    => $name,
+				'post_parent'  => $parent,
 				'post_content' => $pattern['content'],
 			);
 			if ( $existing ) {

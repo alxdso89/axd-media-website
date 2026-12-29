@@ -3,7 +3,7 @@
  * Plugin Name:       AXD Support Desk
  * Plugin URI:        https://axdmedia.com
  * Description:       Lightweight support tickets and contact inquiries for AXD Media. Generates case numbers, emails clients on every update, and keeps a full case history in the WordPress dashboard.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            AXD Media
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AXD_SD_VERSION', '1.0.1' );
+define( 'AXD_SD_VERSION', '1.0.2' );
 define( 'AXD_SD_FILE', __FILE__ );
 define( 'AXD_SD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AXD_SD_URL', plugin_dir_url( __FILE__ ) );

@@ -86,3 +86,73 @@ echo axd_s_feature(
 		'alt'     => 'Laptop showing an AXD dashboard',
 	)
 );
+
+// Experience and service area.
+echo axd_s_textcols(
+	array(
+		'eyebrow' => 'Our Experience',
+		'title'   => 'Technology That Respects <span class="axd-grad">Your Budget</span>',
+		'paras'   => array(
+			'We help nonprofit and community organizations report to funders, serve clients more efficiently and keep their technology dependable without overspending.',
+			'Our work ranges from grant and program reporting dashboards to websites with digital intake, custom applications and day-to-day IT guidance, including making the most of nonprofit licensing programs such as Microsoft 365 for nonprofits.',
+			'We work with nonprofits across South Florida, including Miami, Broward County, Fort Lauderdale and Weston, and with mission-driven organizations nationwide.',
+		),
+		'checks'  => array(
+			'Grant and program reporting',
+			'Board-ready dashboards',
+			'Websites and digital intake',
+			'Dependable, affordable IT',
+		),
+		'extra'   => 'is-alt',
+	)
+);
+
+// AI in this industry: potential use cases, kept separate from delivered work.
+echo axd_s_ai_industry(
+	array(
+		'title'     => 'AI That Gives Your Team <span class="axd-grad">Time Back</span>',
+		'intro'     => 'Small teams carry a lot. Used carefully, AI can take on routine writing and analysis so staff can focus on the people you serve.',
+		'uses'      => array(
+			array( 'file-chart', 'Grant Writing Support', 'Draft first versions of grant narratives and reports from your own program data, for staff to edit and verify.' ),
+			array( 'chart-line', 'Program Insights', 'Summarize program outcomes and trends for board meetings and funder updates.' ),
+			array( 'repeat', 'Intake & Follow-Up', 'Automate routine intake, scheduling and follow-up messages, with staff in the loop.' ),
+			array( 'team', 'Staff Productivity', 'Use AI assistants safely for research, writing and planning, within clear guidelines.' ),
+		),
+		'guard'     => array(
+			'title' => 'Safeguards we plan for',
+			'items' => array(
+				'Keep client and donor information out of public AI tools',
+				'Verify every figure before it reaches a funder',
+				'Simple, written acceptable-use guidelines',
+				'Training so staff use AI confidently',
+			),
+		),
+		'delivered' => 'We’ve delivered nonprofit reporting and digital tools, such as the <a href="/projects/connected-reporting-platform/">Legal Services Reporting &amp; Analytics Platform</a> for Florida Health Justice Project. These solutions don’t use AI; they give your data the structure AI depends on.',
+	)
+);
+
+// Related projects.
+echo axd_s_section(
+	axd_s_head( 'Related Work', 'Projects for <span class="axd-grad">Nonprofits</span>' )
+	. axd_b_shortcode( '[axd_projects count="3" industry="nonprofit"]' )
+	. axd_b_buttons( array( array( 'View All Projects', '/our-work/', 'is-style-outline has-arrow' ) ), 'axd-center' ),
+	'is-tight-top'
+);
+
+// FAQ.
+echo axd_s_faq( array(
+		array( 'Can you help us report to multiple funders?', 'Yes. We organize your program and financial data so each funder’s report draws from the same trusted source.' ),
+		array( 'Can you work within a tight budget?', 'Yes. We recommend practical, phased solutions and help you take advantage of nonprofit licensing programs where they apply.' ),
+		array( 'Can you build a website with online intake?', 'Yes. We build accessible websites with guided, step-by-step intake forms.' ),
+		array( 'Is AI appropriate for a small nonprofit?', 'It can be. Start with low-risk tasks like drafting and summarizing, keep sensitive client information out of public tools, and set simple guidelines.' ),
+	) );
+
+// Services used most in this industry.
+echo axd_s_links( 'How We Help', 'Explore Our <span class="axd-grad">Solutions</span>', array(
+		array( 'AI Consulting & Strategy', '/ai-consulting-strategy/' ),
+		array( 'Data Analytics & Business Intelligence', '/data-analytics-dashboards/' ),
+		array( 'Custom Applications & Automation', '/custom-applications-ai/' ),
+		array( 'Websites & Digital Solutions', '/website-development/' ),
+		array( 'IT Strategy, Cloud & Security', '/it-support-consulting/' ),
+	), '' );
+echo axd_s_section( axd_b_buttons( array( array( 'Schedule a Consultation', '/contact/', 'has-arrow' ) ), 'axd-center' ), 'is-tight-top' );

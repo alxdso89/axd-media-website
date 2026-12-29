@@ -90,3 +90,73 @@ echo axd_s_feature(
 		'img_class' => 'is-photo-wide is-fade-soft',
 	)
 );
+
+// Experience and service area.
+echo axd_s_textcols(
+	array(
+		'eyebrow' => 'Our Experience',
+		'title'   => 'Built for Legal <span class="axd-grad">Service Organizations</span>',
+		'paras'   => array(
+			'We help legal aid and legal service organizations turn case management data into clear reporting for leadership, funders and compliance.',
+			'Our work includes LegalServer reporting and Power BI dashboards, grant and financial reporting, digital intake and workflow automation, built with the confidentiality legal work requires.',
+			'We support legal organizations across South Florida, including Miami, Broward County, Fort Lauderdale and Weston, and work with clients nationwide.',
+		),
+		'checks'  => array(
+			'LegalServer reporting and dashboards',
+			'Grant and funder reporting',
+			'Digital intake',
+			'Workflow automation',
+		),
+		'extra'   => 'is-alt',
+	)
+);
+
+// AI in this industry: potential use cases, kept separate from delivered work.
+echo axd_s_ai_industry(
+	array(
+		'title'     => 'AI With Confidentiality <span class="axd-grad">Built In</span>',
+		'intro'     => 'Legal teams can benefit from AI for research support and routine drafting, but client confidentiality and attorney judgment must come first.',
+		'uses'      => array(
+			array( 'file-chart', 'Document Summaries', 'Summarize long, non-privileged documents and internal guidance for staff to review.' ),
+			array( 'repeat', 'Intake Triage', 'Help sort incoming intake requests by issue type for staff to confirm, so clients reach the right team sooner.' ),
+			array( 'chart-line', 'Case & Grant Reporting', 'Explore case trends and funder measures faster, with figures verified against LegalServer.' ),
+			array( 'team', 'Staff Productivity', 'Use approved AI assistants for internal communications and research outlines.' ),
+		),
+		'guard'     => array(
+			'title' => 'Safeguards we plan for',
+			'items' => array(
+				'No confidential client information in any tool without appropriate agreements',
+				'Attorneys review and own every legal judgment',
+				'Access controls and audit trails',
+				'Written policies aligned with professional responsibility rules',
+			),
+		),
+		'delivered' => 'We built the <a href="/projects/connected-reporting-platform/">Legal Services Reporting &amp; Analytics Platform</a> for Florida Health Justice Project, connecting LegalServer and financial data in Power BI. It doesn’t use AI; it gives leadership trusted data, the foundation any future AI use depends on.',
+	)
+);
+
+// Related projects.
+echo axd_s_section(
+	axd_s_head( 'Related Work', 'Projects for <span class="axd-grad">Legal Organizations</span>' )
+	. axd_b_shortcode( '[axd_projects count="3" industry="legal"]' )
+	. axd_b_buttons( array( array( 'View All Projects', '/our-work/', 'is-style-outline has-arrow' ) ), 'axd-center' ),
+	'is-tight-top'
+);
+
+// FAQ.
+echo axd_s_faq( array(
+		array( 'Do you work with LegalServer?', 'Yes. We’ve built Power BI reporting that brings together LegalServer case data and financial information for leadership and grant oversight.' ),
+		array( 'Can you help with funder and grant reporting?', 'Yes. We organize case and financial data so funder reports draw from a single, trusted source.' ),
+		array( 'How do you handle confidential client information?', 'We limit access by role, keep audit trails, and design reports that show only the information each audience needs.' ),
+		array( 'Can AI be used safely in a legal organization?', 'Yes, for the right tasks and with safeguards: approved tools, clear policies, and attorney review of anything that affects a client.' ),
+	) );
+
+// Services used most in this industry.
+echo axd_s_links( 'How We Help', 'Explore Our <span class="axd-grad">Solutions</span>', array(
+		array( 'AI Consulting & Strategy', '/ai-consulting-strategy/' ),
+		array( 'Data Analytics & Business Intelligence', '/data-analytics-dashboards/' ),
+		array( 'Custom Applications & Automation', '/custom-applications-ai/' ),
+		array( 'Websites & Digital Solutions', '/website-development/' ),
+		array( 'IT Strategy, Cloud & Security', '/it-support-consulting/' ),
+	), '' );
+echo axd_s_section( axd_b_buttons( array( array( 'Schedule a Consultation', '/contact/', 'has-arrow' ) ), 'axd-center' ), 'is-tight-top' );

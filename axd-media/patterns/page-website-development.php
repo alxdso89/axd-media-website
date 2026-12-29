@@ -67,5 +67,30 @@ echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.Output
 			),
 		),
 		'related'          => 'websites',
+		'who'              => array(
+			'eyebrow' => 'Who It’s For',
+			'title' => 'Websites That Work for <span class="axd-grad">Your Business</span>',
+			'paras' => array(
+				'Your website is often the first conversation a client has with your organization. We design and build WordPress websites, e-commerce stores and online booking platforms for small and midsize businesses, professional firms, nonprofits and hospitality companies.',
+				'Many South Florida audiences prefer Spanish, so we also build bilingual English and Spanish sites. Every site is responsive, built with accessibility and search foundations in mind, and easy for your team to update.',
+				'Based in South Florida, we support organizations in Miami, Broward County, Fort Lauderdale and Weston, and work with clients nationwide.',
+			),
+			'checks' => array( 'WordPress websites', 'E-commerce and subscriptions', 'Online booking and reservations', 'Bilingual English and Spanish sites' ),
+		),
+		'faq'              => array(
+			array( 'Will we be able to update the website ourselves?', 'Yes. We build on WordPress with editable layouts and show your team how to make changes.' ),
+			array(
+				'Do you help with search engines?',
+				'Every site includes search foundations: page titles and descriptions, fast loading, mobile-friendly layouts and structured data.',
+			),
+			array( 'Can you take over our existing website?', 'Yes. We can improve, maintain or rebuild an existing site.' ),
+			array( 'Can you build a bilingual website?', 'Yes. We build English and Spanish websites, including language switching and translated navigation.' ),
+		),
+		'links'            => array(
+			array( 'Healthcare', '/healthcare/' ),
+			array( 'Nonprofits', '/nonprofits/' ),
+			array( 'Legal', '/legal/' ),
+			array( 'Business & Professional Services', '/business-professional-services/' ),
+		),
 	)
 );
