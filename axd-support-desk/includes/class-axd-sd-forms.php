@@ -24,6 +24,7 @@ class AXD_SD_Forms {
 	 * Hooks.
 	 */
 	public static function init() {
+		add_action( 'template_redirect', array( __CLASS__, 'gate_thank_you' ), 5 );
 		add_shortcode( 'axd_support_form', array( __CLASS__, 'support_form' ) );
 		add_shortcode( 'axd_contact_form', array( __CLASS__, 'contact_form' ) );
 		foreach ( array( 'axd_sd_support', 'axd_sd_contact' ) as $action ) {
@@ -251,15 +252,15 @@ class AXD_SD_Forms {
 			$fail( 'rate' );
 		}
 
-		$name  = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+		$name  = isset( $_POST['name'] ) ? self::cap( sanitize_text_field( wp_unslash( $_POST['name'] ) ), 100 ) : '';
 		$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
-		$phone = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
-		if ( '' === $name || ! is_email( $email ) ) {
+		$phone = isset( $_POST['phone'] ) ? self::cap( sanitize_text_field( wp_unslash( $_POST['phone'] ) ), 40 ) : '';
+		if ( '' === $name || ! is_email( $email ) || strlen( $email ) > 254 ) {
 			$fail( 'fields' );
 		}
 
 		if ( 'axd_sd_support' === $action ) {
-			$desc     = isset( $_POST['description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : '';
+			$desc     = isset( $_POST['description'] ) ? self::cap( sanitize_textarea_field( wp_unslash( $_POST['description'] ) ), 5000 ) : '';
 			$priority = isset( $_POST['priority'] ) ? sanitize_key( wp_unslash( $_POST['priority'] ) ) : 'normal';
 			$client   = isset( $_POST['client'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_POST['client'] ) ) ) : '';
 			if ( '' === trim( $desc ) ) {
@@ -292,9 +293,9 @@ class AXD_SD_Forms {
 				'name'         => $name,
 				'email'        => $email,
 				'phone'        => $phone,
-				'organization' => isset( $_POST['organization'] ) ? sanitize_text_field( wp_unslash( $_POST['organization'] ) ) : '',
+				'organization' => isset( $_POST['organization'] ) ? self::cap( sanitize_text_field( wp_unslash( $_POST['organization'] ) ), 150 ) : '',
 				'topic'        => isset( $_POST['topic'] ) ? sanitize_text_field( wp_unslash( $_POST['topic'] ) ) : '',
-				'message'      => isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '',
+				'message'      => isset( $_POST['message'] ) ? self::cap( sanitize_textarea_field( wp_unslash( $_POST['message'] ) ), 5000 ) : '',
 				'consult'      => ! empty( $_POST['consult'] ),
 			);
 			if ( '' === trim( $data['message'] ) ) {
@@ -330,6 +331,63 @@ class AXD_SD_Forms {
 
 		wp_safe_redirect( add_query_arg( 'axd_done', $token, remove_query_arg( 'axd_err', $return ) ) . $anchor );
 		exit;
+	}
+
+	/**
+	 * Trim a value to a maximum length (characters).
+	 *
+	 * @param string $value Value.
+	 * @param int    $max   Maximum characters.
+	 * @return string
+	 */
+	private static function cap( $value, $max ) {
+		return function_exists( 'mb_substr' ) ? mb_substr( $value, 0, $max ) : substr( $value, 0, $max );
+	}
+
+	/**
+	 * Thank-you pages count each submission exactly once. The page is shown
+	 * only for a valid, unused success token; a refresh, a revisit or a visit
+	 * without a token is sent to the form page instead (which still shows the
+	 * confirmation and case number), so analytics never counts it twice.
+	 */
+	public static function gate_thank_you() {
+		if ( ! is_page() ) {
+			return;
+		}
+		$paths = apply_filters(
+			'axd_sd_thank_you_paths',
+			array(
+				'axd_sd_support' => 'support/case-submitted',
+				'axd_sd_contact' => 'contact/thank-you',
+			)
+		);
+		$path = get_page_uri( get_queried_object_id() );
+		$form = array_search( $path, $paths, true );
+		if ( false === $form ) {
+			return;
+		}
+		$kind   = 'axd_sd_support' === $form ? 'support' : 'contact';
+		$parent = wp_get_post_parent_id( get_queried_object_id() );
+		$back   = $parent ? get_permalink( $parent ) : home_url( '/' );
+		$anchor = 'support' === $kind ? '#case' : '#contact-form';
+
+		$token = isset( $_GET['axd_done'] ) ? preg_replace( '/[^A-Za-z0-9]/', '', wp_unslash( $_GET['axd_done'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$data  = '' !== $token ? get_transient( 'axd_sd_done_' . $token ) : false;
+
+		nocache_headers();
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- page-cache plugin constant.
+		}
+		if ( ! is_array( $data ) || $data[0] !== $kind ) {
+			wp_safe_redirect( $back, 302, 'AXD Support Desk' );
+			exit;
+		}
+		if ( ! empty( $data[2] ) ) {
+			wp_safe_redirect( add_query_arg( 'axd_done', $token, $back ) . $anchor, 302, 'AXD Support Desk' );
+			exit;
+		}
+		$data[2] = time();
+		set_transient( 'axd_sd_done_' . $token, $data, 30 * MINUTE_IN_SECONDS );
 	}
 
 	/**
