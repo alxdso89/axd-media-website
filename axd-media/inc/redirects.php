@@ -44,6 +44,8 @@ function axd_redirect_map() {
 
 		// Merged projects.
 		'projects/grant-program-reporting'                       => '/projects/connected-reporting-platform/',
+		'project-type/integrations'                              => '/our-work/',
+		'project-type/workflow-automation'                       => '/our-work/',
 	);
 
 	/** Filter to add or change redirects from a plugin. */
