@@ -95,3 +95,27 @@ Use the smallest step that fixes the problem.
 Notes:
 - Nothing in Phase 2 changes WordPress settings, users, media files, Wordfence, Independent Analytics or the digital business card page.
 - The NFC address /team/alex-dueso/ is untouched in every step.
+
+## 4. Deployment results (29 Dec 2026)
+
+Deployed theme 1.0.20 and Support Desk 1.0.2:
+- 11 pages updated and 4 pages created.
+- Project categories tidied; Workflow Automation merged into Automation & Integration.
+- Confidential-client labels added.
+- Grant & Program Reporting merged into the FHJP project.
+
+| Check | Result |
+|---|---|
+| 20 pages × desktop, tablet, phone | 0 errors, 0 broken images, 0 PHP messages, 0 sideways scrolling |
+| Search titles, descriptions, canonicals, share images | All key pages correct, titles 37–57 characters |
+| Structured data | FAQPage on 9 pages, Person on Leadership, Service on the 5 solution pages, BreadcrumbList |
+| Indexing | Category archives, thank-you pages and old Team page are noindex; sitemap has 18 pages and 13 projects |
+| Redirects | /team/ → /leadership/; grant project → FHJP project; old category archives → /our-work/; older redirects intact |
+| Business card and NFC | /team/alex-dueso/ loads (200); vCard downloads with the correct details |
+| Navigation | Header and footer: 17 links, 0 broken; new Industries item present |
+| Hero | Animating; brand statement unchanged |
+| Our Work filters | Desktop and phone; combined filters work |
+| Contact form (live) | Lands on thank-you page; refresh doesn't re-count |
+| Support form (live) | Case AXD-261229-0006 created; refresh doesn't re-count |
+| Lighthouse after (mobile) | Home 84, AI 80, Healthcare 85, Our Work 81, Business 88, Leadership 88; accessibility and best practices 100; SEO 92 |
+| Site Health | Loopback, HTTPS, page cache and background updates all good |
