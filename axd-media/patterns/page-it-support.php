@@ -1,12 +1,12 @@
 <?php
 /**
- * Title: Page: IT Support & Consulting
+ * Title: Page: IT Strategy, Cloud & Security
  * Slug: axd-media/page-it-support
  * Categories: axd-pages
  * Post Types: page
  * Block Types: core/post-content
  * Viewport Width: 1400
- * Description: IT Support & Consulting solution page.
+ * Description: IT Strategy, Cloud & Security page.
  *
  * @package AXD_Media
  */
@@ -16,9 +16,9 @@ defined( 'ABSPATH' ) || exit;
 echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup built from escaped parts.
 	array(
 		'hero'             => array(
-			'eyebrow' => 'Technology Support',
-			'title'   => 'Reliable IT Support. <span class="axd-grad">Practical Guidance.</span>',
-			'lead'    => 'Technology should help your business move forward, not slow it down. We provide responsive support, technology planning, and vendor coordination to keep your systems dependable and your team productive.',
+			'eyebrow' => 'IT Strategy, Cloud & Security',
+			'title'   => 'Technology Strategy and Support <span class="axd-grad">You Can Rely On.</span>',
+			'lead'    => 'Technology should help your business move forward, not slow it down. We provide technology planning, responsive support, cloud solutions, and security guidance to keep your systems dependable and your team productive.',
 			'buttons' => array(
 				array( 'Schedule a Consultation', '/contact/', 'has-arrow' ),
 				array( 'Open Support Case', '/support/', 'is-style-outline' ),
@@ -51,10 +51,20 @@ echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.Output
 			'eyebrow'   => 'Ongoing Support',
 			'title'     => 'Keeping Your<br><span class="axd-accent">Technology Working.</span>',
 			'paras'     => array( 'From help desk support to infrastructure oversight, system reviews, and security coordination, we help your organization maintain reliable technology.' ),
-			'pills'     => array( 'Help Desk', 'IT Planning', 'Network Oversight', 'Security Coordination' ),
+			'pills'     => array( 'IT Planning', 'Help Desk', 'Microsoft 365 & Azure', 'Network Oversight', 'Cybersecurity' ),
 			'img'       => 'feature-it.webp',
 			'alt'       => 'IT support specialist with a headset beside support, security, cloud and settings icons',
 			'img_class' => 'is-fade',
+		),
+		'services'         => array(
+			'eyebrow' => 'What’s Included',
+			'title'   => 'IT, Cloud and Security, <span class="axd-grad">Covered</span>',
+			'cards'   => array(
+				array( 'compass', 'blue', 'IT Strategy & Advisory', array( 'Technology planning and roadmaps', 'Budgeting and vendor selection', 'Leadership guidance' ) ),
+				array( 'headset', 'purple', 'Managed Support', array( 'Help desk for your staff', 'Device and account management', 'Vendor coordination' ) ),
+				array( 'network', 'blue', 'Cloud & Infrastructure', array( 'Microsoft 365, Azure and Google Workspace', 'Networks (Cisco, Ubiquiti)', 'Migrations and setup' ) ),
+				array( 'shield-check', 'purple', 'Cybersecurity & Governance', array( 'Security reviews and multi-factor sign-in', 'Backup and recovery planning', 'Policies and staff awareness' ) ),
+			),
 		),
 	)
 );

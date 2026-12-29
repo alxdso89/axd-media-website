@@ -208,6 +208,53 @@ function axd_b_shortcode( $shortcode ) {
 	return "<!-- wp:shortcode -->\n" . $shortcode . "\n<!-- /wp:shortcode -->\n\n";
 }
 
+/**
+ * Custom HTML block (for markup the core blocks cannot express, such as the
+ * animated homepage illustration).
+ *
+ * @param string $html Raw HTML.
+ * @return string
+ */
+function axd_b_html( $html ) {
+	return "<!-- wp:html -->\n" . $html . "\n<!-- /wp:html -->\n\n";
+}
+
+/**
+ * Cards with a title and a bullet list each (e.g. "What's included").
+ *
+ * @param array  $cards List of [ icon, color, title, items[] ].
+ * @param string $class Grid class.
+ * @return string
+ */
+function axd_s_listcards( $cards, $class = 'axd-grid-4' ) {
+	$inner = '';
+	foreach ( $cards as $c ) {
+		$card   = axd_b_icon( $c[0], $c[1], 'is-sm' );
+		$card  .= axd_b_h( 3, esc_html( $c[2] ) );
+		$card  .= axd_b_list( array_map( 'esc_html', $c[3] ), 'axd-ticks' );
+		$inner .= axd_b_group( $card, 'axd-tile axd-listcard' );
+	}
+	return axd_b_group( $inner, $class );
+}
+
+/**
+ * "Related projects" section, filled automatically from Our Work.
+ *
+ * @param string $eyebrow Eyebrow.
+ * @param string $title   Title HTML.
+ * @param string $type    Project type slug(s), comma separated.
+ * @param string $extra   Extra section classes.
+ * @return string
+ */
+function axd_s_related( $eyebrow, $title, $type, $extra = '' ) {
+	return axd_s_section(
+		axd_s_head( $eyebrow, $title )
+		. axd_b_shortcode( '[axd_projects count="3" type="' . esc_attr( $type ) . '"]' )
+		. axd_b_buttons( array( array( 'View All Projects', '/our-work/', 'is-style-outline has-arrow' ) ), 'axd-center' ),
+		$extra
+	);
+}
+
 /* ---------------------------------------------------------------------------
  * Section builders
  * ------------------------------------------------------------------------ */
@@ -411,9 +458,15 @@ function axd_s_solution_page( $o ) {
 		axd_s_head( 'How We Help', $o['challenges_title'] ) . axd_s_tiles( $o['challenges'] ),
 		'is-alt'
 	);
+	if ( ! empty( $o['services'] ) ) {
+		$out .= axd_s_section( axd_s_head( $o['services']['eyebrow'], $o['services']['title'], $o['services']['sub'] ?? '' ) . axd_s_listcards( $o['services']['cards'], $o['services']['class'] ?? 'axd-grid-4' ) );
+	}
 	$out .= axd_s_quote_split( $o['collab'] );
 	$out .= axd_s_feature( $o['feature'] );
-	$out .= axd_s_cta();
+	if ( ! empty( $o['related'] ) ) {
+		$out .= axd_s_related( 'Related Work', 'Projects We’ve <span class="axd-grad">Delivered</span>', $o['related'] );
+	}
+	$out .= axd_s_cta( $o['cta'] ?? 'Have a project, challenge, or idea? Let’s talk about how AXD can help.' );
 	return $out;
 }
 

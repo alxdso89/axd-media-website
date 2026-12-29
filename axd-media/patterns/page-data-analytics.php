@@ -16,9 +16,9 @@ defined( 'ABSPATH' ) || exit;
 echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup built from escaped parts.
 	array(
 		'hero'             => array(
-			'eyebrow' => 'Data & Reporting',
+			'eyebrow' => 'Data Analytics & Business Intelligence',
 			'title'   => 'Turn Your Data Into <span class="axd-grad">Decisions That Matter.</span>',
-			'lead'    => 'Bring information from different systems together and make it easier to understand. We build dashboards and reports that help your team monitor performance, identify trends, and take action with confidence.',
+			'lead'    => 'Bring information from different systems together and make it easier to understand. We build business intelligence dashboards and reports, including AI-assisted insights, that help your team monitor performance, identify trends, and take action with confidence.',
 			'buttons' => array(
 				array( 'Schedule a Consultation', '/contact/', 'has-arrow' ),
 				array( 'View Our Work', '/our-work/', 'is-style-outline' ),
@@ -51,10 +51,21 @@ echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.Output
 			'eyebrow'   => 'Dashboards & Reporting',
 			'title'     => 'Reporting That<br><span class="axd-accent">Tells Your Story.</span>',
 			'paras'     => array( 'From operational dashboards to financial and grant reporting, we help your organization turn complex information into clear, useful insights.' ),
-			'pills'     => array( 'Power BI Dashboards', 'KPI Tracking', 'Data Repositories', 'Grant Reporting' ),
+			'pills'     => array( 'Power BI Dashboards', 'KPI Tracking', 'Data Integration', 'Grant & Financial Reporting', 'AI-Assisted Insights' ),
 			'img'       => 'feature-da.webp',
 			'alt'       => 'Operations dashboard with appointments, calls answered, no-show rate and satisfaction metrics',
 			'img_class' => 'is-fade-late',
 		),
+		'services'         => array(
+			'eyebrow' => 'What’s Included',
+			'title'   => 'Business Intelligence, <span class="axd-grad">End to End</span>',
+			'cards'   => array(
+				array( 'chart-line', 'blue', 'Dashboards & Reporting', array( 'Interactive Power BI dashboards', 'KPI and performance tracking', 'Financial, grant and program reporting' ) ),
+				array( 'database', 'purple', 'Data Integration', array( 'Connecting data from separate systems', 'Data repositories and models', 'Automated data refresh' ) ),
+				array( 'sparkle', 'blue', 'AI-Assisted Insights', array( 'Power BI Copilot and natural-language questions', 'Trend and anomaly spotting', 'Decision support for leadership' ) ),
+				array( 'shield-check', 'purple', 'Data Governance', array( 'Role-based access to reports', 'Data quality checks', 'Clear definitions for every measure' ) ),
+			),
+		),
+		'related'          => 'dashboards-reporting',
 	)
 );

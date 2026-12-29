@@ -185,3 +185,84 @@ function axd_project_filters_shortcode() {
 	return $html;
 }
 add_shortcode( 'axd_project_filters', 'axd_project_filters_shortcode' );
+
+/**
+ * [axd_projects] - a grid of project cards, same look as the Our Work grid.
+ *
+ * Attributes: count (default 3), type (project type slug, optional),
+ * industry (industry slug, optional).
+ * Newest first. Used for "Featured work" on the homepage and "Related
+ * projects" on solution pages, so new projects appear automatically.
+ *
+ * @param array $atts Shortcode attributes.
+ * @return string
+ */
+function axd_projects_shortcode( $atts ) {
+	$a = shortcode_atts(
+		array(
+			'count'    => 3,
+			'type'     => '',
+			'industry' => '',
+		),
+		$atts,
+		'axd_projects'
+	);
+
+	$tax = array();
+	foreach ( array( 'type' => 'axd_project_type', 'industry' => 'axd_industry' ) as $key => $taxonomy ) {
+		if ( '' !== $a[ $key ] ) {
+			$tax[] = array(
+				'taxonomy' => $taxonomy,
+				'field'    => 'slug',
+				'terms'    => array_map( 'sanitize_title', explode( ',', $a[ $key ] ) ),
+			);
+		}
+	}
+
+	$q = new WP_Query(
+		array(
+			'post_type'           => 'axd_project',
+			'posts_per_page'      => max( 1, min( 12, (int) $a['count'] ) ),
+			'post_status'         => 'publish',
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+			'tax_query'           => $tax ? array_merge( array( 'relation' => 'AND' ), $tax ) : array(), // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	if ( ! $q->have_posts() ) {
+		return '';
+	}
+
+	$terms = static function ( $id, $taxonomy ) {
+		$list = get_the_terms( $id, $taxonomy );
+		if ( ! $list || is_wp_error( $list ) ) {
+			return '';
+		}
+		$out = array();
+		foreach ( $list as $t ) {
+			$out[] = '<a href="' . esc_url( home_url( '/our-work/' ) ) . '">' . esc_html( $t->name ) . '</a>';
+		}
+		return '<div class="taxonomy-' . esc_attr( $taxonomy ) . ' wp-block-post-terms">' . implode( '<span class="wp-block-post-terms__separator">, </span>', $out ) . '</div>';
+	};
+
+	$html = '<div class="axd-projects is-embedded"><ul class="wp-block-post-template">';
+	while ( $q->have_posts() ) {
+		$q->the_post();
+		$id    = get_the_ID();
+		$link  = get_permalink();
+		$html .= '<li class="wp-block-post">';
+		if ( has_post_thumbnail() ) {
+			$html .= '<figure class="wp-block-post-featured-image">' . get_the_post_thumbnail( $id, 'axd-card', array( 'loading' => 'lazy' ) ) . '</figure>';
+		}
+		$html .= '<div class="axd-project__body">';
+		$html .= $terms( $id, 'axd_project_type' );
+		$html .= '<h3 class="wp-block-post-title"><a href="' . esc_url( $link ) . '">' . esc_html( get_the_title() ) . '</a></h3>';
+		$html .= $terms( $id, 'axd_industry' );
+		$html .= '<div class="wp-block-post-excerpt"><p class="wp-block-post-excerpt__excerpt">' . esc_html( wp_trim_words( get_the_excerpt(), 30 ) ) . '</p></div>';
+		$html .= '<p class="axd-more">View project →</p>';
+		$html .= '</div></li>';
+	}
+	wp_reset_postdata();
+	return $html . '</ul></div>';
+}
+add_shortcode( 'axd_projects', 'axd_projects_shortcode' );

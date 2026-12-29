@@ -53,10 +53,11 @@ $axd_body .= axd_b_p( 'My approach starts with listening, understanding how peop
 $axd_body .= axd_b_p( 'What I Can Help With', 'axd-profile__label' );
 $axd_body .= axd_b_list(
 	array(
-		'<a class="is-data" href="/data-analytics-dashboards/">Data Analytics &amp; Dashboards</a>',
-		'<a class="is-apps" href="/custom-applications-ai/">Custom Applications &amp; AI</a>',
-		'<a class="is-web" href="/website-development/">Website Development</a>',
-		'<a class="is-it" href="/it-support-consulting/">IT Support &amp; Consulting</a>',
+		'<a class="is-data" href="/data-analytics-dashboards/">Data Analytics &amp; BI</a>',
+		'<a class="is-ai" href="/ai-consulting-strategy/">AI Consulting &amp; Strategy</a>',
+		'<a class="is-apps" href="/custom-applications-ai/">Custom Applications &amp; Automation</a>',
+		'<a class="is-web" href="/website-development/">Websites &amp; Digital Solutions</a>',
+		'<a class="is-it" href="/it-support-consulting/">IT Strategy, Cloud &amp; Security</a>',
 	),
 	'axd-profile__chips has-icons'
 );

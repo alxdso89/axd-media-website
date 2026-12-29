@@ -1,12 +1,12 @@
 <?php
 /**
- * Title: Page: Website Development
+ * Title: Page: Websites & Digital Solutions
  * Slug: axd-media/page-website-development
  * Categories: axd-pages
  * Post Types: page
  * Block Types: core/post-content
  * Viewport Width: 1400
- * Description: Website Development solution page.
+ * Description: Websites & Digital Solutions page.
  *
  * @package AXD_Media
  */
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup built from escaped parts.
 	array(
 		'hero'             => array(
-			'eyebrow' => 'Web Solutions',
+			'eyebrow' => 'Websites & Digital Solutions',
 			'title'   => 'Websites That Make a <span class="axd-grad">Strong First Impression.</span>',
 			'lead'    => 'Your website should represent your organization clearly and make it easy for people to find what they need. We build modern, responsive websites that balance design, performance, accessibility, and easy content management.',
 			'buttons' => array(
@@ -51,10 +51,21 @@ echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.Output
 			'eyebrow'   => 'Beyond Launch',
 			'title'     => 'Designed to Work<br><span class="axd-accent">Beyond Launch.</span>',
 			'paras'     => array( 'From WordPress websites to contact forms and digital intake experiences, we focus on practical tools that support your visitors and staff.' ),
-			'pills'     => array( 'WordPress', 'Responsive Design', 'Performance', 'SEO Foundations' ),
+			'pills'     => array( 'WordPress', 'E-commerce', 'Online Booking', 'Bilingual Sites', 'SEO & Accessibility' ),
 			'img'       => 'feature-web.webp',
 			'alt'       => 'Web developer beside code, mobile, cloud and checklist panels',
 			'img_class' => 'is-fade',
 		),
+		'services'         => array(
+			'eyebrow' => 'What’s Included',
+			'title'   => 'Digital Solutions That <span class="axd-grad">Work for You</span>',
+			'cards'   => array(
+				array( 'monitor', 'blue', 'Website Design & Development', array( 'Custom, responsive WordPress websites', 'Clear structure and messaging', 'Easy content editing' ) ),
+				array( 'dollar', 'purple', 'E-commerce & Booking', array( 'Online stores and subscriptions', 'Booking and reservation platforms', 'Secure online payments' ) ),
+				array( 'globe', 'blue', 'Bilingual & Accessible', array( 'English and Spanish websites', 'Accessibility best practices', 'Search engine foundations' ) ),
+				array( 'wrench', 'purple', 'Hosting & Care', array( 'Performance and security tuning', 'Updates and backups', 'Ongoing improvements' ) ),
+			),
+		),
+		'related'          => 'websites',
 	)
 );

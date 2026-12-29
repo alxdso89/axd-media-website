@@ -59,3 +59,40 @@
 		} );
 	} );
 }() );
+
+/**
+ * Homepage AI hub: pause the animation while it is off screen, and keep it
+ * still for visitors who prefer reduced motion.
+ */
+( function () {
+	'use strict';
+
+	var hub = document.querySelector( '.hub' );
+	if ( ! hub ) {
+		return;
+	}
+	var svg = hub.querySelector( 'svg' );
+	var rm = window.matchMedia ? window.matchMedia( '(prefers-reduced-motion: reduce)' ) : { matches: false };
+
+	function set( on ) {
+		hub.classList.toggle( 'paused', ! on );
+		if ( svg && svg.pauseAnimations ) {
+			if ( on ) {
+				svg.unpauseAnimations();
+			} else {
+				svg.pauseAnimations();
+			}
+		}
+	}
+
+	if ( rm.matches ) {
+		set( false );
+		return;
+	}
+	if ( 'IntersectionObserver' in window ) {
+		var io = new IntersectionObserver( function ( entries ) {
+			set( entries[ 0 ].isIntersecting );
+		} );
+		io.observe( hub );
+	}
+}() );

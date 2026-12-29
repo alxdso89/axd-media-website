@@ -1,12 +1,12 @@
 <?php
 /**
- * Title: Page: Custom Applications & AI
+ * Title: Page: Custom Applications & Automation
  * Slug: axd-media/page-custom-applications
  * Categories: axd-pages
  * Post Types: page
  * Block Types: core/post-content
  * Viewport Width: 1400
- * Description: Custom Applications & AI solution page.
+ * Description: Custom Applications & Automation page.
  *
  * @package AXD_Media
  */
@@ -16,9 +16,9 @@ defined( 'ABSPATH' ) || exit;
 echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup built from escaped parts.
 	array(
 		'hero'             => array(
-			'eyebrow' => 'Custom Solutions',
+			'eyebrow' => 'Custom Applications & Automation',
 			'title'   => 'Applications Built Around <span class="axd-grad">the Way You Work.</span>',
-			'lead'    => 'When off-the-shelf software does not fit your workflow, we develop practical applications that help your staff work more effectively. From internal portals to automation and thoughtful AI features, each solution starts with a real business need.',
+			'lead'    => 'When off-the-shelf software does not fit your workflow, we develop practical applications and automations that help your staff work more effectively. From internal portals to system integrations, each solution starts with a real business need.',
 			'buttons' => array(
 				array( 'Schedule a Consultation', '/contact/', 'has-arrow' ),
 				array( 'View Our Work', '/our-work/', 'is-style-outline' ),
@@ -48,13 +48,24 @@ echo axd_s_solution_page( // phpcs:ignore WordPress.Security.EscapeOutput.Output
 			'checks'  => array( 'Real users involved', 'Real-scenario testing', 'Feedback-driven improvements', 'Connected to existing tools' ),
 		),
 		'feature'          => array(
-			'eyebrow'   => 'Applications & AI',
+			'eyebrow'   => 'Applications & Automation',
 			'title'     => 'Tools That Solve<br><span class="axd-accent">Real Problems.</span>',
-			'paras'     => array( 'We create staff portals, scheduling tools, workflow applications, and integrations, with AI capabilities where they provide clear value and appropriate safeguards.' ),
-			'pills'     => array( 'Internal Portals', 'Workflow Automation', 'System Integrations', 'Practical AI' ),
+			'paras'     => array( 'We create staff portals, booking and request systems, workflow applications, and integrations. Where AI adds clear value, our AI Consulting team helps plan it with the right safeguards.' ),
+			'pills'     => array( 'Internal Portals', 'Workflow Automation', 'System Integrations', 'Cloud Applications', 'AI-Powered Features' ),
 			'img'       => 'feature-apps.webp',
 			'alt'       => 'AI brain connected to reporting, automation, code, cloud and workflow panels',
 			'img_class' => 'is-fade-soft',
 		),
+		'services'         => array(
+			'eyebrow' => 'What’s Included',
+			'title'   => 'Software Built Around <span class="axd-grad">Your Operations</span>',
+			'cards'   => array(
+				array( 'code', 'blue', 'Custom Software', array( 'Staff portals and internal tools', 'Request, booking and approval systems', 'Secure, role-based access' ) ),
+				array( 'repeat', 'purple', 'Process Automation', array( 'Replace manual, repetitive steps', 'Automated notifications and approvals', 'Digital forms and workflows' ) ),
+				array( 'link', 'blue', 'Systems Integration', array( 'Connect applications and data', 'APIs and data exchange', 'Reduce duplicate data entry' ) ),
+				array( 'network', 'purple', 'Cloud Applications', array( 'Cloud-hosted, accessible anywhere', 'Mobile-friendly interfaces', 'Scalable as you grow' ) ),
+			),
+		),
+		'related'          => 'custom-applications',
 	)
 );

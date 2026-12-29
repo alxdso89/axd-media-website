@@ -18,8 +18,8 @@ defined( 'ABSPATH' ) || exit;
 echo axd_s_hero(
 	array(
 		'eyebrow' => 'Our Work',
-		'title'   => 'Real Solutions. <span class="axd-grad">Measurable Results.</span>',
-		'lead'    => 'Explore how we’ve helped organizations improve operations, enhance service delivery, and make data-driven decisions, from dashboards and custom applications to websites and integrations.',
+		'title'   => 'Real Solutions for <span class="axd-grad">Real Organizations.</span>',
+		'lead'    => 'Explore projects we’ve delivered for businesses, healthcare organizations, nonprofits, legal teams and travel companies, from dashboards and custom applications to websites and booking platforms.',
 		'buttons' => array(
 			array( 'Browse Projects', '#projects', 'has-arrow' ),
 			array( 'Schedule a Consultation', '/contact/', 'is-style-outline' ),

@@ -194,10 +194,11 @@ class AXD_SD_Forms {
 	 */
 	private static function topics() {
 		return array(
-			__( 'Data Analytics & Dashboards', 'axd-support-desk' ),
-			__( 'Custom Applications & AI', 'axd-support-desk' ),
-			__( 'Website Development', 'axd-support-desk' ),
-			__( 'IT Support & Consulting', 'axd-support-desk' ),
+			__( 'AI Consulting & Strategy', 'axd-support-desk' ),
+			__( 'Data Analytics & Business Intelligence', 'axd-support-desk' ),
+			__( 'Custom Applications & Automation', 'axd-support-desk' ),
+			__( 'Websites & Digital Solutions', 'axd-support-desk' ),
+			__( 'IT Strategy, Cloud & Security', 'axd-support-desk' ),
 			__( 'Nonprofit, healthcare, or legal technology', 'axd-support-desk' ),
 			__( 'Something else', 'axd-support-desk' ),
 		);
