@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AXD_THEME_VERSION', '1.0.20' );
+define( 'AXD_THEME_VERSION', '1.0.21' );
 
 require_once get_theme_file_path( 'inc/helpers.php' );
 require_once get_theme_file_path( 'inc/pattern-helpers.php' );
@@ -18,6 +18,7 @@ require_once get_theme_file_path( 'inc/security.php' );
 require_once get_theme_file_path( 'inc/profiles.php' );
 require_once get_theme_file_path( 'inc/seo.php' );
 require_once get_theme_file_path( 'inc/performance.php' );
+require_once get_theme_file_path( 'inc/analytics.php' );
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once get_theme_file_path( 'inc/cli.php' );
